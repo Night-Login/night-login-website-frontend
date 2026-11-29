@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="800" height="550">
+  <rect width="800" height="550" fill="#2E2E2E"/>
+
+  <!-- Data Dashboard Panel -->
+  <rect x="86" y="76" width="628" height="398" rx="20" fill="#FAFAFA"/>
+
+  <!-- Header Strip -->
+  <rect x="116" y="106" width="130" height="30" rx="15" fill="#D62340"/>
+  <text x="181" y="126" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#FAFAFA" text-anchor="middle">NDSC • AI/ML</text>
+  <rect x="266" y="114" width="170" height="12" rx="6" fill="#242424"/>
+
+  <!-- Left Card: Bar Chart (Data Analysis & Visualization) -->
+  <rect x="116" y="164" width="276" height="274" rx="14" fill="#F5F5F5" stroke="#242424" stroke-opacity="0.14"/>
+  <rect x="148" y="316" width="32" height="92" rx="6" fill="#242424"/>
+  <rect x="196" y="266" width="32" height="142" rx="6" fill="#2E2E2E"/>
+  <rect x="244" y="218" width="32" height="190" rx="6" fill="#D62340"/>
+  <rect x="292" y="284" width="32" height="124" rx="6" fill="#242424"/>
+  <rect x="340" y="196" width="32" height="212" rx="6" fill="#D62340"/>
+  <!-- Trend line -->
+  <polyline points="164,302 212,254 260,206 308,268 356,184" fill="none" stroke="#242424" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: Neural Network / Deep Learning & LLM -->
+  <rect x="416" y="164" width="268" height="274" rx="14" fill="#242424"/>
+  <!-- Connections -->
+  <g stroke="#FAFAFA" stroke-opacity="0.28" stroke-width="2">
+    <line x1="466" y1="224" x2="550" y2="210"/>
+    <line x1="466" y1="224" x2="550" y2="275"/>
+    <line x1="466" y1="300" x2="550" y2="210"/>
+    <line x1="466" y1="300" x2="550" y2="275"/>
+    <line x1="466" y1="300" x2="550" y2="340"/>
+    <line x1="466" y1="376" x2="550" y2="275"/>
+    <line x1="466" y1="376" x2="550" y2="340"/>
+
+    <line x1="550" y1="210" x2="634" y2="255"/>
+    <line x1="550" y1="275" x2="634" y2="255"/>
+    <line x1="550" y1="275" x2="634" y2="335"/>
+    <line x1="550" y1="340" x2="634" y2="335"/>
+  </g>
+  <!-- Input Nodes -->
+  <circle cx="466" cy="224" r="14" fill="#FAFAFA"/>
+  <circle cx="466" cy="300" r="14" fill="#FAFAFA"/>
+  <circle cx="466" cy="376" r="14" fill="#FAFAFA"/>
+  <!-- Hidden Nodes -->
+  <circle cx="550" cy="210" r="15" fill="#D62340"/>
+  <circle cx="550" cy="275" r="15" fill="#FAFAFA"/>
+  <circle cx="550" cy="340" r="15" fill="#D62340"/>
+  <!-- Output Nodes -->
+  <circle cx="634" cy="255" r="17" fill="#D62340" stroke="#FAFAFA" stroke-width="3"/>
+  <circle cx="634" cy="335" r="17" fill="#FAFAFA"/>
+</svg>

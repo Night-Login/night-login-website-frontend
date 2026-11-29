@@ -1,0 +1,936 @@
+/* =========================================================
+   NIGHT LOGIN ABOUT US — SCOPED INTERACTIVE LIGHT / DARK THEME
+   Strict Palette:
+   - red:       #D62340
+   - dark-1:    #2E2E2E
+   - dark-2:    #242424
+   - deep-dark: #141414 / #1B1B1B (Dark Mode Canvas)
+   - neutral-1: #FAFAFA
+   - neutral-2: #F5F5F5
+========================================================= */
+.aboutRoot {
+  --color-red: #d62340;
+  --color-red-hover: #b81b35;
+  --color-red-soft: rgba(214, 35, 64, 0.12);
+
+  --color-dark-1: #2e2e2e;
+  --color-dark-2: #242424;
+  --color-neutral-1: #fafafa;
+  --color-neutral-2: #f5f5f5;
+  --color-white: #ffffff;
+
+  /* Theme-aware tokens (Light Mode = Power ON) */
+  --bg-page: #fafafa;
+  --bg-section-alt: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-card-project: #fafafa;
+  --bg-chip: #f5f5f5;
+
+  --text-primary: #242424;
+  --text-secondary: #2e2e2e;
+  --border-subtle: #e2e2e2;
+  --border-frame: rgba(46, 46, 46, 0.28);
+
+  --btn-secondary-bg: #242424;
+  --btn-secondary-text: #fafafa;
+
+  --shadow-card: 0 14px 38px rgba(36, 36, 36, 0.06);
+  --shadow-card-hover: 0 22px 50px rgba(36, 36, 36, 0.13);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --font-display: "Plus Jakarta Sans", "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition: 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  width: 100%;
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+/* =========================================================
+   DARK MODE (Power OFF — Red, White, Deep Black Play)
+========================================================= */
+.aboutRoot[data-theme="dark"] {
+  --bg-page: #141414;
+  --bg-section-alt: #1b1b1b;
+  --bg-card: #242424;
+  --bg-card-project: #242424;
+  --bg-chip: #2e2e2e;
+
+  --text-primary: #fafafa;
+  --text-secondary: #d8d8d8;
+  --border-subtle: rgba(250, 250, 250, 0.14);
+  --border-frame: rgba(250, 250, 250, 0.26);
+
+  --btn-secondary-bg: #fafafa;
+  --btn-secondary-text: #242424;
+
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.48);
+  --shadow-card-hover: 0 24px 58px rgba(214, 35, 64, 0.2);
+}
+
+.container {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+}
+
+/* Pill Buttons */
+.btnPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 28px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+.btnPill:hover {
+  transform: translateY(-2px);
+}
+
+.btnDark {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+.btnDark:hover {
+  background-color: var(--color-red);
+  color: var(--color-neutral-1);
+  box-shadow: 0 10px 24px rgba(214, 35, 64, 0.28);
+}
+
+.btnRed {
+  background-color: var(--color-red);
+  color: var(--color-neutral-1);
+}
+
+.btnRed:hover {
+  background-color: var(--color-red-hover);
+  box-shadow: 0 10px 24px rgba(214, 35, 64, 0.34);
+}
+
+/* =========================================================
+   HERO BANNER ("Ab⏻ut Us" Interactive Power Toggle)
+========================================================= */
+.heroSection {
+  /* Offset for fixed global Navbar (~80px below xl, ~106px at xl) + 26px gap */
+  padding-top: 106px;
+  padding-bottom: 52px;
+  background-color: var(--bg-page);
+  transition: background-color var(--theme-transition);
+}
+
+@media (min-width: 1280px) {
+  .heroSection {
+    padding-top: 132px;
+  }
+}
+
+.heroCard {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 48vw, 480px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-dark-2);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+  transition:
+    box-shadow var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.aboutRoot[data-theme="dark"] .heroCard {
+  border-color: rgba(214, 35, 64, 0.35);
+}
+
+.heroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    filter var(--theme-transition),
+    transform 0.8s ease;
+}
+
+.aboutRoot[data-theme="dark"] .heroImg {
+  filter: grayscale(100%) contrast(1.18) brightness(0.55);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 36, 36, 0.36) 0%,
+    rgba(36, 36, 36, 0.66) 60%,
+    rgba(36, 36, 36, 0.8) 100%
+  );
+  transition: background var(--theme-transition);
+}
+
+.aboutRoot[data-theme="dark"] .heroOverlay {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(214, 35, 64, 0.22) 0%,
+    rgba(20, 20, 20, 0.82) 60%,
+    rgba(15, 15, 15, 0.94) 100%
+  );
+}
+
+/* Decorative Night Login Geometric Corner Blocks (visible in Dark Mode) */
+.heroMosaic {
+  position: absolute;
+  top: 18px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  gap: 5px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--theme-transition),
+    transform var(--theme-transition);
+  pointer-events: none;
+}
+
+.heroMosaicTl {
+  left: 20px;
+}
+
+.heroMosaicTr {
+  right: 20px;
+}
+
+.heroMosaic span {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background-color: var(--color-neutral-1);
+}
+
+.heroMosaic span:nth-child(2),
+.heroMosaic span:nth-child(5) {
+  background-color: var(--color-red);
+}
+
+.heroMosaic span:nth-child(3) {
+  background-color: var(--color-dark-2);
+  border: 1px solid rgba(250, 250, 250, 0.3);
+}
+
+.aboutRoot[data-theme="dark"] .heroMosaic {
+  opacity: 0.9;
+  transform: translateY(0);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px 44px;
+}
+
+.heroEyebrow {
+  display: inline-block;
+  padding: 5px 16px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-neutral-1);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Interactive "Ab⏻ut Us" Typography */
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 7vw, 5.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-neutral-1);
+  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.42);
+}
+
+.heroTitleInteractive {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.24em;
+}
+
+.titleWord {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Power Button replacing "o" in "About" — full font-size scale matching U & t */
+.powerLetterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  line-height: 1;
+  width: 0.78em;
+  height: 0.84em;
+  margin-inline: 0.02em;
+  border-radius: 50%;
+  position: relative;
+  top: 0.07em;
+  color: var(--color-red);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color var(--theme-transition),
+    filter var(--theme-transition);
+}
+
+.powerLetterBtn:hover {
+  transform: scale(1.09);
+  filter: drop-shadow(0 0 18px rgba(214, 35, 64, 0.85));
+}
+
+.powerLetterBtn:active {
+  transform: scale(0.93);
+}
+
+.powerLetterBtn:focus-visible {
+  outline: 3px solid var(--color-neutral-1);
+  outline-offset: 6px;
+}
+
+/* Dark Mode (Power OFF state) styling on the Power "O" button */
+.aboutRoot[data-theme="dark"] .powerLetterBtn {
+  color: var(--color-neutral-1);
+  filter: drop-shadow(0 0 18px rgba(214, 35, 64, 0.9));
+}
+
+.aboutRoot[data-theme="dark"] .powerLetterBtn:hover {
+  color: var(--color-red);
+  filter: drop-shadow(0 0 22px rgba(250, 250, 250, 0.65));
+}
+
+.powerIconSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Wave smoothly adopts var(--bg-page) for Light/Dark transition */
+.heroWave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(46px, 7vw, 82px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.heroWavePath {
+  fill: var(--bg-page);
+  transition: fill var(--theme-transition);
+}
+
+/* Intro Block ("WHO ARE WE?") */
+.introBlock {
+  max-width: 760px;
+  margin: 42px auto 0;
+  text-align: center;
+}
+
+.introHeading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  transition: color var(--theme-transition);
+}
+
+.introText {
+  margin-top: 16px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  transition: color var(--theme-transition);
+}
+
+.introDivider {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dotOutline {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--text-primary);
+  transition: border-color var(--theme-transition);
+}
+
+.plusMark {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1;
+  transition: color var(--theme-transition);
+}
+
+.dotRed {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+}
+
+/* =========================================================
+   VISI & MISI SECTION (2 Cards Left & Right)
+========================================================= */
+.vmSection {
+  padding: 18px 0 92px;
+  background-color: var(--bg-page);
+  transition: background-color var(--theme-transition);
+}
+
+.vmGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1020px;
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+.vmCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 42px 36px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--theme-transition);
+}
+
+.vmCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-red);
+}
+
+/* Circular Avatar + Overlapping Badges */
+.vmAvatarWrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin-bottom: 24px;
+}
+
+.vmAvatarRing {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2px solid var(--text-primary);
+  background-color: var(--bg-page);
+  overflow: hidden;
+  transition:
+    border-color var(--theme-transition),
+    background-color var(--theme-transition);
+}
+
+.aboutRoot[data-theme="dark"] .vmAvatarRing {
+  border-color: var(--color-red);
+  box-shadow: 0 0 24px rgba(214, 35, 64, 0.25);
+}
+
+.vmAvatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--bg-section-alt);
+}
+
+.badgeFloat {
+  position: absolute;
+  top: 8px;
+  right: -6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-neutral-1);
+  border: 3px solid var(--bg-card);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: border-color var(--theme-transition);
+}
+
+.badgeMini {
+  position: absolute;
+  bottom: 8px;
+  right: 2px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-neutral-1);
+  border: 3px solid var(--bg-card);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: border-color var(--theme-transition);
+}
+
+.badgeRed {
+  background-color: var(--color-red);
+}
+
+.badgeDark {
+  background-color: var(--color-dark-1);
+}
+
+.vmBody {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vmKicker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-bottom: 6px;
+}
+
+.vmTitle {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  transition: color var(--theme-transition);
+}
+
+.vmDesc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 38ch;
+  margin-inline: auto;
+  line-height: 1.7;
+  transition: color var(--theme-transition);
+}
+
+.vmMissionList {
+  list-style: none;
+  text-align: left;
+  width: 100%;
+  display: grid;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.vmMissionList li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  transition: color var(--theme-transition);
+}
+
+.vmMissionList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+}
+
+.vmFooter {
+  margin-top: 28px;
+}
+
+/* =========================================================
+   OUR COMMUNITY SECTION (Framed Header + 3 Project Cards)
+========================================================= */
+.communitySection {
+  padding: 96px 0 176px;
+  background-color: var(--bg-section-alt);
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.communityFrameHeader {
+  position: relative;
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 36px 28px 54px;
+  border: 1px solid var(--border-frame);
+  border-bottom: none;
+  text-align: center;
+  z-index: 1;
+  transition: border-color var(--theme-transition);
+}
+
+.frameCorner {
+  position: absolute;
+  top: -4.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  border: 1.5px solid var(--text-primary);
+  transition: border-color var(--theme-transition);
+}
+
+.cornerTl {
+  left: -4.5px;
+}
+
+.cornerTr {
+  right: -4.5px;
+}
+
+.communityDisplayTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  transition: color var(--theme-transition);
+}
+
+.projectsStack {
+  position: relative;
+  z-index: 2;
+  margin-top: -22px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.projectCard {
+  background-color: var(--bg-card-project);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--theme-transition);
+}
+
+.projectCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-red);
+}
+
+.projectCardReversed {
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.projectText {
+  padding: 12px 14px;
+}
+
+.projectTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  transition: color var(--theme-transition);
+}
+
+.projectDesc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+  transition: color var(--theme-transition);
+}
+
+.projectMeta {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  background-color: var(--bg-chip);
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.projectMedia {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-dark-2);
+  transition: border-color var(--theme-transition);
+}
+
+.projectImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .projectImg {
+  transform: scale(1.035);
+}
+
+/* =========================================================
+   INTERACTIVE MODAL
+========================================================= */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(15, 15, 15, 0.74);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.modalBackdrop.isOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modalPanel {
+  width: min(580px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+  position: relative;
+  transform: translateY(16px);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color var(--theme-transition);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+}
+
+.modalBackdrop.isOpen .modalPanel {
+  transform: translateY(0);
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background-color: var(--bg-chip);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.modalClose:hover {
+  background-color: var(--color-red);
+  color: var(--color-neutral-1);
+}
+
+.modalBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-neutral-1);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.modalContent {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.modalList {
+  margin-top: 12px;
+  padding-left: 18px;
+  list-style: disc;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   SCROLL REVEAL ANIMATION
+========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.isVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+@media (max-width: 900px) {
+  .vmGrid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .projectCard,
+  .projectCardReversed {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .projectCardReversed .projectMedia {
+    order: -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .vmCard {
+    padding: 34px 24px 30px;
+  }
+
+  .communitySection {
+    padding: 76px 0 96px;
+  }
+
+  .communityFrameHeader {
+    padding: 28px 18px 44px;
+  }
+}

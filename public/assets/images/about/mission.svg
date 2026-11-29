@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#2E2E2E"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#FAFAFA" stroke-opacity="0.08" stroke-width="1.5">
+    <line x1="80" y1="0" x2="80" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="400"/>
+    <line x1="320" y1="0" x2="320" y2="400"/>
+    <line x1="0" y1="100" x2="400" y2="100"/>
+    <line x1="0" y1="220" x2="400" y2="220"/>
+    <line x1="0" y1="340" x2="400" y2="340"/>
+  </g>
+
+  <!-- Target / Mission Motif -->
+  <circle cx="200" cy="140" r="88" fill="none" stroke="#FAFAFA" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="200" cy="140" r="54" fill="none" stroke="#D62340" stroke-width="4"/>
+
+  <!-- Two Collaborators -->
+  <g transform="translate(56, 130)">
+    <circle cx="72" cy="54" r="34" fill="#FAFAFA"/>
+    <path d="M40 48 C44 18, 102 18, 104 48 Z" fill="#242424"/>
+    <path d="M14 270 C18 158, 126 158, 130 270 Z" fill="#e5e5e5"/>
+  </g>
+
+  <g transform="translate(200, 130)">
+    <circle cx="72" cy="54" r="34" fill="#d4d4d4"/>
+    <path d="M40 48 C44 18, 102 18, 104 48 Z" fill="#242424"/>
+    <path d="M14 270 C18 158, 126 158, 130 270 Z" fill="#D62340"/>
+  </g>
+
+  <!-- Central Connecting Spark / Shared Desk -->
+  <rect x="64" y="336" width="272" height="64" rx="10" fill="#FAFAFA"/>
+  <rect x="130" y="302" width="140" height="34" rx="6" fill="#242424" stroke="#FAFAFA" stroke-width="2"/>
+  <circle cx="200" cy="319" r="7" fill="#D62340"/>
+</svg>

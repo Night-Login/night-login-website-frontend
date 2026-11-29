@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2E2E2E"/>
+      <stop offset="55%" stop-color="#2E2E2E"/>
+      <stop offset="100%" stop-color="#242424"/>
+    </linearGradient>
+    <radialGradient id="studioLight" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FAFAFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#242424" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="1200" height="680" fill="url(#bgGrad)"/>
+  <rect width="1200" height="680" fill="url(#studioLight)"/>
+
+  <!-- Architectural Studio Grid Windows (Left & Right) -->
+  <g stroke="#FAFAFA" stroke-opacity="0.12" stroke-width="2" fill="none">
+    <rect x="64" y="56" width="250" height="340" rx="8"/>
+    <line x1="147" y1="56" x2="147" y2="396"/>
+    <line x1="230" y1="56" x2="230" y2="396"/>
+    <line x1="64" y1="168" x2="314" y2="168"/>
+    <line x1="64" y1="282" x2="314" y2="282"/>
+
+    <rect x="886" y="56" width="250" height="340" rx="8"/>
+    <line x1="969" y1="56" x2="969" y2="396"/>
+    <line x1="1052" y1="56" x2="1052" y2="396"/>
+    <line x1="886" y1="168" x2="1136" y2="168"/>
+    <line x1="886" y1="282" x2="1136" y2="282"/>
+  </g>
+
+  <!-- Subtle Red Studio Accent Line -->
+  <line x1="360" y1="90" x2="840" y2="90" stroke="#D62340" stroke-width="3" stroke-opacity="0.75"/>
+  <circle cx="600" cy="90" r="6" fill="#D62340"/>
+
+  <!-- Group of 4 Collaborating Community Members around central laptop -->
+  <!-- Person 1 (Far Left) -->
+  <g transform="translate(300, 175)">
+    <circle cx="70" cy="64" r="36" fill="#e5e5e5"/>
+    <path d="M40 50 C45 24, 96 24, 102 52 C92 38, 52 38, 40 50Z" fill="#242424"/>
+    <path d="M10 245 C12 150, 128 148, 134 245 Z" fill="#d4d4d4"/>
+    <path d="M98 188 L185 215" stroke="#d4d4d4" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Person 2 (Center Left) -->
+  <g transform="translate(455, 145)">
+    <circle cx="68" cy="62" r="34" fill="#F5F5F5"/>
+    <path d="M32 62 C34 22, 102 22, 104 62 C95 42, 42 42, 32 62Z" fill="#2E2E2E"/>
+    <path d="M12 275 C14 156, 122 156, 126 275 Z" fill="#2E2E2E"/>
+    <path d="M45 162 L68 205 L91 162" fill="#FAFAFA"/>
+  </g>
+
+  <!-- Person 3 (Center Right - with Red Accent Jacket/Collar) -->
+  <g transform="translate(615, 152)">
+    <circle cx="68" cy="62" r="34" fill="#e5e5e5"/>
+    <path d="M36 52 C42 22, 96 24, 100 54 C85 38, 50 38, 36 52Z" fill="#242424"/>
+    <path d="M12 268 C16 154, 124 154, 128 268 Z" fill="#D62340"/>
+    <path d="M46 158 L68 206 L90 158" fill="#242424"/>
+  </g>
+
+  <!-- Person 4 (Far Right) -->
+  <g transform="translate(765, 185)">
+    <circle cx="66" cy="62" r="34" fill="#F5F5F5"/>
+    <path d="M30 68 C32 22, 100 22, 102 68 C90 42, 42 42, 30 68Z" fill="#2E2E2E"/>
+    <path d="M6 235 C12 146, 120 146, 126 235 Z" fill="#FAFAFA"/>
+    <path d="M30 184 L-45 208" stroke="#FAFAFA" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Collaboration Table & Central Laptop -->
+  <rect x="210" y="420" width="780" height="24" rx="12" fill="#FAFAFA" fill-opacity="0.92"/>
+  <rect x="240" y="444" width="720" height="236" fill="#242424" fill-opacity="0.72"/>
+
+  <!-- Central Laptop & Red Notebook -->
+  <g transform="translate(520, 344)">
+    <rect x="0" y="0" width="160" height="76" rx="8" fill="#2E2E2E" stroke="#FAFAFA" stroke-width="3"/>
+    <rect x="12" y="10" width="136" height="54" rx="4" fill="#FAFAFA" fill-opacity="0.16"/>
+    <circle cx="80" cy="37" r="10" fill="#D62340"/>
+    <path d="M-24 76 L184 76 L172 88 L-12 88 Z" fill="#e5e5e5"/>
+  </g>
+  <rect x="370" y="406" width="84" height="14" rx="3" fill="#D62340"/>
+  <rect x="746" y="402" width="66" height="18" rx="4" fill="#FAFAFA"/>
+</svg>
