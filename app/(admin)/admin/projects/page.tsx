@@ -1,5 +1,6 @@
 import AdminPageHeader from "@/components/Admin/ui/AdminPageHeader";
 import AdminContentContainer from "@/components/Admin/ui/AdminContentContainer";
+import DashboardProjectPage from "@/modules/admin/dashboard/project";
 
 export default function ProjectsPage() {
   return (
@@ -8,7 +9,9 @@ export default function ProjectsPage() {
         title="Projects Management"
         subtitle="Manage talent projects, links, descriptions, and media."
       />
-      <AdminContentContainer emptyNotice="Projects table will be displayed here." />
+      <AdminContentContainer emptyNotice="Projects table will be displayed here." >
+        <DashboardProjectPage />
+      </AdminContentContainer>
     </div>
   );
 }

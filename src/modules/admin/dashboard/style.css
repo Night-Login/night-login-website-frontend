@@ -1,0 +1,128 @@
+.project-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Custom scrollbar (Chrome, Brave, Edge, Safari) */
+.project-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.project-table-wrapper::-webkit-scrollbar-track {
+  background-color: #f3f4f6;
+  border-radius: 9999px;
+}
+
+.project-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f3f4f6;
+}
+
+.project-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #d62340;
+}
+
+/* Fallback untuk Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .project-table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f3f4f6;
+  }
+}
+
+.project-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  color: #374151;
+}
+
+.project-table thead {
+  background-color: #d62340;
+  color: #ffffff;
+}
+
+.project-table th {
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.project-table td {
+  padding: 14px 16px;
+  border-top: 1px solid #e5e7eb;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.project-table tbody tr {
+  background-color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.project-table tbody tr:nth-child(even) {
+  background-color: #f3f4f6;
+}
+
+.project-table tbody tr:hover {
+  background-color: #fef2f2;
+}
+
+.project-table-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.project-table-image {
+  width: 96px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: block;
+}
+
+.project-table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.project-btn-edit {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.project-btn-edit:hover {
+  background-color: #dbeafe;
+}
+
+.project-btn-delete {
+  background-color: #fef2f2;
+  color: #d62340;
+  border-color: #fecaca;
+}
+
+.project-btn-delete:hover {
+  background-color: #fee2e2;
+}
