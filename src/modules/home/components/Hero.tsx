@@ -16,17 +16,25 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Kolom Kiri: Konten Teks, CTA & Community Strip */}
           <div className="lg:col-span-6 flex flex-col items-start">
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-gray-500">
+            <span
+              data-aos="fade-down"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-gray-500">
               <span className="h-1.5 w-1.5 rounded-full bg-red" />
               NIGHT LOGIN
             </span>
 
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-dark-2 sm:text-5xl xl:text-[54px] leading-[1.12]">
+            <h1
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="mt-3 text-4xl font-extrabold tracking-tight text-dark-2 sm:text-5xl xl:text-[54px] leading-[1.12]">
               Are You Ready to <span className="text-red">Log The Night</span>{" "}
               Away?
             </h1>
 
-            <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-gray-600">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="200"
+              className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-gray-600">
               Night Login merupakan wadah kolaborasi dan solusi IT untuk{" "}
               <strong className="font-semibold text-dark-2">
                 Pengembangan Software
@@ -47,7 +55,10 @@ export default function Hero() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6">
               <Link
                 href="/dashboard/request"
                 className="inline-flex items-center justify-center rounded-xl bg-dark-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md transition hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
@@ -67,7 +78,10 @@ export default function Hero() {
             </div>
 
             {/* Konten Bawah Kiri: Logo Komunitas */}
-            <div className="mt-8 w-full border-t border-gray-200/80 pt-5">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="400"
+              className="mt-8 w-full border-t border-gray-200/80 pt-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-400">
                 OUR COMMUNITIES
               </p>
