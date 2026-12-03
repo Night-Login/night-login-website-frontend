@@ -17,11 +17,11 @@ const routes = [
   "app/requests/register/page.tsx",
   "app/requests/payment/page.tsx",
   "app/onboarding/page.tsx",
-  "app/dashboard/page.tsx",
-  "app/dashboard/request/page.tsx",
-  "app/dashboard/history/page.tsx",
-  "app/dashboard/guide/page.tsx",
-  "app/dashboard/faq/page.tsx",
+  "app/(user)/dashboard/page.tsx",
+  "app/(user)/dashboard/request/page.tsx",
+  "app/(user)/dashboard/history/page.tsx",
+  "app/(user)/dashboard/guide/page.tsx",
+  "app/(user)/dashboard/faq/page.tsx",
 ];
 
 test("all 15 legacy page URLs have App Router entry points", () => {
@@ -78,7 +78,7 @@ test("auth exposes the same endpoint using GET and POST route handlers", () => {
 });
 
 test("dashboard chrome lives in a shared layout, not individual feature pages", () => {
-  assert.match(read("app/dashboard/layout.tsx"), /DashboardLayout/);
+  assert.match(read("app/(user)/dashboard/layout.tsx"), /DashboardLayout/);
   for (const route of [
     "DashboardPage",
     "RequestPage",
