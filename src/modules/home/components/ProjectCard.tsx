@@ -1,5 +1,4 @@
 import Image, { type StaticImageData } from "next/image";
-import ProjectDeco from "@public/assets/images/ProjectDeco.svg";
 import Link from "next/link";
 
 export interface Props {
@@ -10,35 +9,58 @@ export interface Props {
   tag?: string;
 }
 
-export default function ProjectCard({ image, title, description, tag }: Props) {
+export default function ProjectCard({
+  image,
+  title,
+  description,
+  link = "/projects",
+  tag,
+}: Props) {
   return (
-    <div className="max-w-[450px] h-full md:h-auto shrink-0 bg-dark-1 text-neutral-1 rounded-[16px] relative select-none">
-      <div className="h-[210px] bg-linear-to-br from-red to-yellow-500 w-full relative rounded-t-[16px] overflow-hidden">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-xs will-change-transform transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-red/30 hover:shadow-xl">
+      {/* Thumbnail Preview */}
+      <div className="relative aspect-16/10 w-full shrink-0 overflow-hidden bg-gray-100">
         <Image
           src={image}
-          alt="Project Preview"
-          className="rounded-t-[16px] absolute w-full"
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
+        {tag && (
+          <span className="absolute top-3.5 left-3.5 rounded-full bg-dark-2/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
+            {tag}
+          </span>
+        )}
       </div>
-      <div className="px-7 pt-5 pb-[55px] relative">
-        <div className="bg-red rounded-tl-[19px] rounded-br-[19px] absolute top-0 translate-y-[-50%] min-w-[123px] px-5 text-center right-[-20px] text-[15px] italic py-0.5 font-semibold">
-          {tag}
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <h3 className="text-lg sm:text-xl font-bold text-dark-2 transition-colors group-hover:text-red">
+            {title}
+          </h3>
+          <p className="mt-2 line-clamp-3 text-xs sm:text-sm leading-relaxed text-gray-600">
+            {description}
+          </p>
         </div>
-        <h3 className="text-[24px] font-semibold leading-[100%] mb-2">
-          {title}
-        </h3>
-        <p className="text-[12px] max-w-[335px]">{description}</p>
-        <Image
-          src={ProjectDeco}
-          alt=""
-          className="absolute bottom-0 right-0 w-[120px] md:w-[225px]"
-        />
+
+        <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
+          <Link
+            href={link}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-red transition hover:text-dark-2">
+            <span>Detail Karya</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </Link>
+          <span className="text-[11px] font-medium text-gray-400">
+            Night Login
+          </span>
+        </div>
       </div>
-      <Link href="/projects">
-        <button className="absolute bottom-0 left-[22px] translate-y-[35%] bg-red rounded-full px-[25px] py-[10px] font-bold hover:bg-[#BB213A] transition">
-          READ MORE
-        </button>
-      </Link>
-    </div>
+    </article>
   );
 }

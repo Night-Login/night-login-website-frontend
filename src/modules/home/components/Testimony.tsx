@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Arif from "@public/assets/images/photos/Arif.jpg";
 import Giga from "@public/assets/images/photos/Giga.jpg";
 import Zakong from "@public/assets/images/photos/Zakong.jpg";
+import GeometricPattern from "@/components/Elements/GeometricPattern";
 
 interface TestimonyItem {
   name: string;
@@ -41,6 +42,7 @@ const TESTIMONIES: TestimonyItem[] = [
 export default function Testimony() {
   return (
     <section className="relative w-full overflow-x-clip bg-neutral-1 border-t border-gray-200/70 pt-20 pb-40 sm:pt-24 sm:pb-48">
+      <GeometricPattern className="absolute top-0 right-0 hidden md:block opacity-90" />
       <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
         {/* Header Editorial Bernomor */}
         <div

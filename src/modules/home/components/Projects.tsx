@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import ProjectCard from "@/modules/home/components/ProjectCard";
 import { projects } from "@/modules/home/data/projects";
+import GeometricPattern from "@/components/Elements/GeometricPattern";
 
 const FILTER_TABS = [
   { id: "ALL", label: "Semua Karya" },
@@ -21,8 +22,9 @@ export default function Projects() {
 
   return (
     <section className="relative w-full overflow-x-clip bg-neutral-1 py-20 sm:py-24">
+      <GeometricPattern className="absolute bottom-0 right-0 hidden md:block opacity-90" />
       <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
-        {/* Header Editorial (Inspirasi Folkastudio) */}
+        {/* Header Editorial */}
         <div
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
           data-aos="fade-up">
@@ -54,7 +56,7 @@ export default function Projects() {
           </Link>
         </div>
 
-        {/* Filter Pills (Inspirasi GoSocial) */}
+        {/* Filter Pills */}
         <div
           className="mt-8 flex flex-wrap items-center gap-2.5"
           data-aos="fade-up"
@@ -77,13 +79,14 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Grid Kartu Proyek */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Grid Kartu Proyek (Semua Kartu Setara Tinggi) */}
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
             <div
               key={project.title}
               data-aos="fade-up"
-              data-aos-delay={(index % 3) * 100}>
+              data-aos-delay={(index % 3) * 100}
+              className="h-full">
               <ProjectCard
                 image={project.image}
                 title={project.title}

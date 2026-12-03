@@ -7,6 +7,7 @@ import NDSC from "@public/assets/images/NDSC.svg";
 import NGDC from "@public/assets/images/NGDC.svg";
 import NHCI from "@public/assets/images/NHCI.svg";
 import NWDC from "@public/assets/images/NWDC.svg";
+import GeometricPattern from "@/components/Elements/GeometricPattern";
 
 const SOLUTION_SERVICES = [
   {
@@ -62,6 +63,7 @@ const SOLUTION_SERVICES = [
 export default function Solutions() {
   return (
     <section className="relative w-full overflow-x-clip bg-white border-t border-gray-200/70 py-20 sm:py-24">
+      <GeometricPattern className="absolute bottom-0 left-0 hidden md:block rotate-180 opacity-90" />
       <div className="mx-auto max-w-7xl px-5 sm:px-10 lg:px-14">
         {/* Header Editorial Bernomor (Inspirasi Folkastudio) */}
         <div
