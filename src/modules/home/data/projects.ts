@@ -11,49 +11,49 @@ export const projects = [
     image: Findit,
     title: "Find IT! 2023",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Platform portal kompetisi dan informasi acara teknologi nasional tahunan yang diselenggarakan oleh DTETI FT UGM.",
     tag: "WEBSITE",
   },
   {
     image: Top500UnivAnalysis,
     title: "Top 500 Univ. Analysis",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Eksplorasi dan visualisasi data pemeringkatan 500 universitas terbaik dunia berdasarkan indikator akademik dan riset.",
     tag: "DATA ANALYSIS",
   },
   {
     image: PaperGenB,
     title: "Paper GenB",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Sistem informasi berbasis web untuk pengelolaan publikasi karya ilmiah dan dokumentasi kegiatan komunitas.",
     tag: "WEBSITE",
   },
   {
     image: TwitterSentimentAnalysis,
     title: "Twitter Sentiment Analysis",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Analisis sentimen opini publik di media sosial menggunakan pemrosesan bahasa alami (NLP) dan machine learning.",
     tag: "DATA ANALYSIS",
   },
   {
     image: IndustrialWorkshop,
     title: "Industrial Workshop",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Website pendaftaran dan jadwal interaktif untuk rangkaian pelatihan industri dan pengembangan karier mahasiswa.",
     tag: "WEBSITE",
   },
   {
     image: PresidentCandidateTrend,
     title: "President Candidate Trend",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Pemodelan tren percakapan digital dan analisis sentimen publik menjelang pemilihan presiden berbasis data sosial.",
     tag: "DATA ANALYSIS",
   },
   {
     image: PPSMBKesatria,
     title: "PPSMB Kesatria 2023",
     description:
-      "I am someone who enjoys seeking challenges. Here are a few skills that I have developed and honed.",
+      "Portal resmi orientasi mahasiswa baru Fakultas Teknik UGM yang memuat panduan, penugasan, dan informasi gugus.",
     tag: "WEBSITE",
   },
 ];

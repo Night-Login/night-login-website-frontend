@@ -4,7 +4,6 @@ import LogoRed from "@public/assets/images/LogoRed.png";
 import AboutUsDeco from "@public/assets/images/AboutUsDeco.svg";
 import BgDeco from "@public/assets/images/BgDeco.svg";
 import DecoIntroBot from "@public/assets/images/DecoIntroBot.svg";
-import Button from "@/components/Elements/Button";
 
 const BRIEF_HIGHLIGHTS = [
   { metric: "6", label: "Komunitas Spesialisasi" },
