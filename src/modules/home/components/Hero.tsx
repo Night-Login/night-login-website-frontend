@@ -22,7 +22,6 @@ export default function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-red" />
               NIGHT LOGIN
             </span>
-
             <h1
               data-aos="fade-up"
               data-aos-delay="100"
@@ -30,7 +29,6 @@ export default function Hero() {
               Are You Ready to <span className="text-red">Log The Night</span>{" "}
               Away?
             </h1>
-
             <p
               data-aos="fade-up"
               data-aos-delay="200"
@@ -53,7 +51,6 @@ export default function Hero() {
               </strong>
               .
             </p>
-
             {/* CTA Buttons */}
             <div
               data-aos="fade-up"
@@ -77,7 +74,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Konten Bawah Kiri: Logo Komunitas */}
+            {/* Konten Bawah Kiri: Logo Komunitas dengan Hover Tooltip */}
             <div
               data-aos="fade-up"
               data-aos-delay="400"
@@ -87,18 +84,36 @@ export default function Hero() {
               </p>
 
               <div className="mt-3.5 flex flex-wrap items-center gap-3.5 sm:gap-4">
-                {HERO_COMMUNITIES.map((community) => (
-                  <div
-                    key={community.id}
-                    title={community.name}
-                    className="transition-transform duration-200 hover:-translate-y-1">
-                    <Image
-                      src={community.logo}
-                      alt={community.name}
-                      className="size-9 sm:size-10 rounded-xl shadow-xs"
-                    />
-                  </div>
-                ))}
+                {HERO_COMMUNITIES.map((community, index) => {
+                  const isFirst = index === 0;
+                  return (
+                    <div
+                      key={community.id}
+                      className="group relative flex flex-col items-center">
+                      {/* Tooltip muncul hanya saat hover */}
+                      <span
+                        role="tooltip"
+                        className={`pointer-events-none absolute -top-9 z-20 translate-y-1 whitespace-nowrap rounded-lg bg-dark-2 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 shadow-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 ${
+                          isFirst ? "left-0" : "left-1/2 -translate-x-1/2"
+                        }`}>
+                        {community.name}
+                        <span
+                          className={`absolute -bottom-1 border-4 border-transparent border-t-dark-2 ${
+                            isFirst ? "left-4" : "left-1/2 -translate-x-1/2"
+                          }`}
+                        />
+                      </span>
+
+                      <div className="cursor-pointer transition-transform duration-200 group-hover:-translate-y-1">
+                        <Image
+                          src={community.logo}
+                          alt={community.name}
+                          className="size-9 sm:size-10 rounded-xl shadow-xs"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
